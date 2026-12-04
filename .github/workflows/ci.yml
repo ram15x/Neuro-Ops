@@ -68,3 +68,16 @@ jobs:
         continue-on-error: true   # hand-written, formatting is advisory
       - run: terraform -chdir=infra/terraform init -backend=false
       - run: terraform -chdir=infra/terraform validate
+
+  security:
+    runs-on: ubuntu-latest
+    # advisory: read the findings, fix or accept each, then remove continue-on-error
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pip-audit checkov
+      - run: pip-audit -r requirements.txt
+      - run: checkov -d infra/terraform --framework terraform --compact
