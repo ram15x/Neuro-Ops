@@ -10,6 +10,12 @@ When it can't fix something, it tells you in plain words: what broke, since when
 
 ![The engine restarting a runaway process on web 3](docs/img/auto-heal.png)
 
+## Status
+
+- **Tested on a simulator and on mocked AWS (moto).** The demo and the test suite need no AWS account.
+- **No live AWS deployment is running now.** This was built on the AWS free tier, which has expired, so the live CloudWatch path has not been exercised since.
+- **The Terraform has never been applied.** CI only runs `fmt` and `validate` (see [infra/terraform](infra/terraform/README.md)).
+
 ## Why it exists
 
 Outages cost money and time, and most of that time goes to working out what is actually wrong. NeuroOps does that first part for you.
