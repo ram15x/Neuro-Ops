@@ -1,7 +1,5 @@
 # NeuroOps
 
-**Find it early. Fix what's safe. Tell a person the rest.**
-
 NeuroOps is a self-healing and alerting layer for a small AWS fleet. It sits on top of CloudWatch and Terraform, it doesn't replace them. It watches your metrics and logs, works out what kind of trouble a server is in, and fixes the safe things itself: restart a service, clean a disk, add an instance. It checks that the fix worked, puts temporary changes back, and writes down every decision with the reason.
 
 When it can't fix something, it tells you in plain words: what broke, since when, what it already tried, which log lines are new, and what to check first.
@@ -13,18 +11,16 @@ When it can't fix something, it tells you in plain words: what broke, since when
 ## Status
 
 - **Tested on a simulator and on mocked AWS (moto).** The demo and the test suite need no AWS account.
-- **No live AWS deployment is running now.** This was built on the AWS free tier, which has expired, so the live CloudWatch path has not been exercised since.
+- **No live AWS deployment is running now.** Built and run on the AWS free tier, which has since expired, so the live CloudWatch path has not been exercised since.
 - **The Terraform has never been applied.** CI only runs `fmt` and `validate` (see [infra/terraform](infra/terraform/README.md)).
 
-## Why it exists
+## What it does
 
-Outages cost money and time, and most of that time goes to working out what is actually wrong. NeuroOps does that first part for you.
-
-- **Earlier warning.** Disks filling and memory leaks are forecast, so you hear about them hours before they hit the limit.
-- **A cause, not just an alarm.** If the whole web tier is hot it's load. If one box is hot it's a runaway process. The alert says which.
-- **Fewer 3 a.m. pages.** Routine fixes run on their own, inside guardrails you set.
-- **Less noise.** Thousands of log lines are grouped into a handful of kinds, and only the ones that are new or louder than usual are shown.
-- **Nothing happens quietly.** Every decision, action, check and alert goes in an audit log you can read, export and turn into a postmortem.
+- **Early warning.** Disk-fill and memory-leak trends are forecast ahead of the limit.
+- **Cause attribution.** If the whole web tier is hot, it is load; if one box is hot, it is a runaway process. The alert says which.
+- **Automatic routine fixes** inside guardrails you configure.
+- **Log grouping.** Thousands of log lines are grouped into a handful of kinds, and only new or unusually frequent ones are shown.
+- **Audit log.** Every decision, action, check and alert is recorded, and can be read, exported and turned into a postmortem.
 
 ## How it works
 
