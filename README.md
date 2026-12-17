@@ -1,6 +1,6 @@
 # NeuroOps
 
-NeuroOps is a self-healing and alerting layer for a small AWS fleet. It sits on top of CloudWatch and Terraform, it doesn't replace them. It watches your metrics and logs, works out what kind of trouble a server is in, and fixes the safe things itself: restart a service, clean a disk, add an instance. It checks that the fix worked, puts temporary changes back, and writes down every decision with the reason.
+NeuroOps is a self-healing and alerting layer for a AWS fleet. It sits on top of CloudWatch and Terraform, it doesn't replace them. It watches your metrics and logs, works out what kind of trouble a server is in, and fixes the safe things itself: restart a service, clean a disk, add an instance. It checks that the fix worked, puts temporary changes back, and writes down every decision with the reason.
 
 When it can't fix something, it tells you in plain words: what broke, since when, what it already tried, which log lines are new, and what to check first.
 
